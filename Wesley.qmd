@@ -10,13 +10,10 @@ library(tidyverse)
 dataset <- load("data/wrangledData.Rdata")
 ```
 
-```{r}
-division3_football <- filter(division3, ClassificationCode == 6)
-nrow(division3_football)
-```
-```{r}
 
-spending_data <- bind_rows(division1, division3_football)
+```{r}
+# Combining Division I-FBS and Division III with football into one dataset for comparing recruitment spending.
+spending_data <- bind_rows(division1, division3)
 
 nrow(spending_data)
 ```
@@ -40,7 +37,7 @@ spending_data <- mutate(
 summary_table <- summarise(
   group_by(spending_data, division_label),
   schools = n(),
-  median_spending_ratio = median(spending_ratio)
+  median_spending_ratio = median(spending_ratio, na.rm = TRUE)
 )
 
 summary_table
@@ -69,12 +66,13 @@ spending_data <- mutate(
 ```
 
 ```{r}
-# Comparing institutional gender spending ratios between
+# Comparing institutional gender recruitment spending ratios between
 # NCAA Division I-FBS and Division III with football.
 #
 # Each point represents one institution.
-# Pink points show higher spending on women's programs.
-# Blue points show higher spending on men's programs.
+# Pink points indicate higher recruitment spending on women's programs.
+# Blue points indicate higher recruitment spending on men's programs.
+# Gray points indicate equal recruitment spending.
 # The dashed horizontal line at 1 indicates equal spending.
 # Black diamonds show the median ratio for each division.
 
@@ -95,15 +93,15 @@ ggplot(spending_data,
     values = c(
       "Higher spending on men" = "steelblue",
       "Higher spending on women" = "deeppink",
-      "Equal spending" = "gray50"
+      "Equal spending" = "yellow"
     )
   ) +
   labs(
-    title = "Gender Spending Ratios Across NCAA Divisions",
-    x = "NCAA Division",
-    y = "Men's-to-Women's Spending Ratio",
-    color = "Spending Direction"
-  ) +
+  title = "Gender Disparities in NCAA Recruitment Spending",
+  x = "NCAA Division",
+  y = "Men's-to-Women's Recruitment Spending Ratio",
+  color = "Spending Direction"
+) +
   theme_minimal()
 ```
 

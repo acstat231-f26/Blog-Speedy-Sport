@@ -117,44 +117,41 @@ HDCOACH_salary_geospatial <- df |>
 # Comparisions between NCAA Division I & III
 
 ```{r}
-#| label: Calculate Expense Ratios for NCAA Divisions I & III
+#| label: calculating the recruitment spending ratio.
 
-# We calculate each school's ratio of men's athletic expenses
-# to women's athletic expenses, then compare the divisions.
+# Compare spending on men's vs. women's athletic recruitment. 
+# Exclude schools with missing recruitment expenses (NA) and zero women's recruitment expenses to avoid division by zero. 
 
-# NCAA Division I-FBS.
+# NCAA Division I-FBS
 division1 <- filter(df, ClassificationCode == 1)
 
 # NCAA Division III with football
-division3 <- filter(df, ClassificationCode == 7)
+division3 <- filter(df, ClassificationCode == 6)
 
-# Calculating the Expense ratio
-# how much more is spent on mens v womens athletics
-# exclude schools with missing expenses (no ratio from na)
 division1 <- filter(division1,
-                    !is.na(IL_EXPENSE_MENALL),
-                    !is.na(IL_EXPENSE_WOMENALL),
-                    IL_EXPENSE_WOMENALL > 0)
+                    !is.na(RECRUITEXP_MEN),
+                    !is.na(RECRUITEXP_WOMEN),
+                    RECRUITEXP_WOMEN > 0)
 
 division3 <- filter(division3,
-                    !is.na(IL_EXPENSE_MENALL),
-                    !is.na(IL_EXPENSE_WOMENALL),
-                    IL_EXPENSE_WOMENALL > 0)
+                    !is.na(RECRUITEXP_MEN),
+                    !is.na(RECRUITEXP_WOMEN),
+                    RECRUITEXP_WOMEN > 0)
 ```
 
 
 ```{r}
-#| label: Calculating Spending Ratio for NCAA Divisions I & III
+#| label: Calculating recuitment spending ratio for NCAA Divisions I & III
 # 1 = equal spending on men's and women's programs.
 # >1 = means higher spending on men's programs.
 # <1 = means higher spending on women's programs.
 division1 <- mutate(division1,
-                    spending_ratio = IL_EXPENSE_MENALL /
-                                     IL_EXPENSE_WOMENALL)
+                    spending_ratio = RECRUITEXP_MEN /
+                                     RECRUITEXP_WOMEN)
 
 division3 <- mutate(division3,
-                    spending_ratio = IL_EXPENSE_MENALL /
-                                     IL_EXPENSE_WOMENALL)
+                    spending_ratio = RECRUITEXP_MEN /
+                                     RECRUITEXP_WOMEN)
 
 ```
 

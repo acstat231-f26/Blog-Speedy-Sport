@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Wesley Maube, Daniel Yoo, Courtney Hall">
-<meta name="dcterms.date" content="2026-11-17">
+<meta name="dcterms.date" content="2026-11-30">
 
-<title>NCAA I vs NCAA III: Recruitment Ability – Blog Speedy Sport</title>
+<title>NCAA Division I vs NCAA Division III – Blog Speedy Sport</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,7 +25,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -46,9 +66,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f299740da04cafd9bbed937f54ebc47.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8ee5053aeeae364506ec55f3a04e01df.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-8f299740da04cafd9bbed937f54ebc47.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-463223ff145b16e1915c5efb16cbe55d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bfb8caade10861aec8bfe5c4cd71488a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-463223ff145b16e1915c5efb16cbe55d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -266,7 +286,8 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./Geospatial-Analysis.html"> 
+    <a class="nav-link" href="./Geospatial-Analysis.html"> <i class="bi bi-globe-americas" role="img">
+</i> 
 <span class="menu-text">Geospatial Analysis</span></a>
   </li>  
   <li class="nav-item">
@@ -291,7 +312,15 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-note" id="toc-sec-note" class="nav-link active" data-scroll-target="#sec-note">A note</a></li>
+  <li><a href="#does-ncaa-division-influence-gender-disparities-in-recruitment-spending" id="toc-does-ncaa-division-influence-gender-disparities-in-recruitment-spending" class="nav-link active" data-scroll-target="#does-ncaa-division-influence-gender-disparities-in-recruitment-spending">Does NCAA Division Influence Gender Disparities in Recruitment Spending?</a></li>
+  <li><a href="#data-and-methodology" id="toc-data-and-methodology" class="nav-link" data-scroll-target="#data-and-methodology">Data and Methodology</a></li>
+  <li><a href="#comparing-recruitment-spending-across-divisions" id="toc-comparing-recruitment-spending-across-divisions" class="nav-link" data-scroll-target="#comparing-recruitment-spending-across-divisions">Comparing Recruitment Spending Across Divisions</a>
+  <ul class="collapse">
+  <li><a href="#what-does-the-visualization-reveal" id="toc-what-does-the-visualization-reveal" class="nav-link" data-scroll-target="#what-does-the-visualization-reveal">What does the visualization reveal?</a></li>
+  <li><a href="#recruitment-spending-by-the-numbers" id="toc-recruitment-spending-by-the-numbers" class="nav-link" data-scroll-target="#recruitment-spending-by-the-numbers">Recruitment Spending by the Numbers</a></li>
+  </ul></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
     </div>
@@ -301,7 +330,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">NCAA I vs NCAA III: Recruitment Ability</h1>
+<h1 class="title">NCAA Division I vs NCAA Division III</h1>
+<p class="subtitle lead">Exploring Gender Disparities in Athletic Recruitment Spending</p>
 </div>
 
 
@@ -318,7 +348,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 17, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -330,15 +360,117 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This is <em>yet</em> another page that can be linked! You are not required to include more than just <em>index.qmd</em>, but you are welcome to make content on different pages, if desired. This may help with managing GitHub commits, as well.</p>
-<section id="sec-note" class="level2">
-<h2 class="anchored" data-anchor-id="sec-note">A note</h2>
-<p>Notice that you can also modify the YAML headings at the top of each page as I did in the <a href="another-page.qmd">first subpage</a> or completely delete them, as I did here.</p>
+<section id="does-ncaa-division-influence-gender-disparities-in-recruitment-spending" class="level2">
+<h2 class="anchored" data-anchor-id="does-ncaa-division-influence-gender-disparities-in-recruitment-spending">Does NCAA Division Influence Gender Disparities in Recruitment Spending?</h2>
+<p>Recruitment is an important aspect of college athletics, as institutions invest financial resources in attracting prospective student-athletes. However, these investments are not necessarily distributed equally between men’s and women’s athletic programs.</p>
+<p>We investigated whether gender differences in recruitment spending vary across NCAA divisions. Specifically, we compare Division I-FBS institutions with Division III institutions that also have football programs.</p>
+<p>Our central question is: <strong>Are gender disparities in recruitment spending more pronounced in Division I-FBS than in Division III institutions with football?</strong></p>
+</section>
+<section id="data-and-methodology" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-methodology">Data and Methodology</h2>
+<p>Using the 2025 Equity in Athletics dataset provided by the U.S. Department of Education <span class="citation" data-cites="rawdata">(<a href="#ref-rawdata" role="doc-biblioref">Education 2025</a>)</span>, we examine institutional recruitment expenses for men’s and women’s athletic programs.</p>
+<p>Since recruitment budgets vary considerably across institutions, comparing dollar amounts alone may not adequately capture the relative differences in spending. To address this, we calculate a recruitment spending ratio for each institution by dividing men’s recruitment expenses by women’s recruitment expenses.</p>
+<p><strong>Recruitment Spending Ratio</strong> = Men’s Recruitment Expenses / Women’s Recruitment Expenses</p>
+<ul>
+<li>A ratio greater than 1 indicates higher spending on men’s recruitment.</li>
+<li>A ratio equal to 1 indicates equal recruitment spending.</li>
+<li>A ratio less than 1 indicates higher spending on women’s recruitment.</li>
+</ul>
+<p>For example, a ratio of 2 indicates that an institution spends twice as much on men’s recruitment as it does on women’s recruitment.</p>
+<p>To make our comparison more consistent, we focus on NCAA Division I-FBS and Division III institutions with football programs. Institutions with missing recruitment expenses or zero women’s recruitment expenses were excluded to ensure that valid ratios could be calculated.</p>
+<p>After excluding four Division III institutions, our final dataset consists of 359 institutions: 128 Division I-FBS institutions and 231 Division III institutions with football.</p>
+<p>We use the median recruitment spending ratio to compare the two divisions because the median is less influenced by unusually high spending ratios.</p>
+</section>
+<section id="comparing-recruitment-spending-across-divisions" class="level2">
+<h2 class="anchored" data-anchor-id="comparing-recruitment-spending-across-divisions">Comparing Recruitment Spending Across Divisions</h2>
+<p>To explore how recruitment spending disparities vary across the two NCAA divisions, we visualize the spending ratio of each institution. This allows us to examine not only the typical spending ratio within each division but also the variation in spending patterns across individual institutions.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-recruitment-spending" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-recruitment-spending-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="NCAA-1-and-3_files/figure-html/fig-recruitment-spending-1.png" class="img-fluid figure-img" width="960">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-recruitment-spending-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Recruitment spending ratios across NCAA Division I-FBS and Division III institutions with football.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<section id="what-does-the-visualization-reveal" class="level3">
+<h3 class="anchored" data-anchor-id="what-does-the-visualization-reveal">What does the visualization reveal?</h3>
+<p>The visualization reveals a noticeable disparity in recruitment spending between men’s and women’s athletic programs across both NCAA divisions, although this disparity is more pronounced in Division I-FBS institutions.</p>
+<p>All 128 Division I-FBS institutions analyzed spend more on men’s recruitment than on women’s recruitment. The median spending ratio of 3.00 indicates that the typical institution spends approximately three dollars on men’s recruitment for every dollar spent on women’s recruitment. The relatively wide distribution of points also demonstrates considerable variation in the magnitude of this disparity across institutions.</p>
+<p>Division III institutions with football exhibit a different pattern. Although 204 of the 231 institutions spend more on men’s recruitment, their spending ratios are generally lower and more concentrated near the equal-spending reference line. The median ratio of 1.69 indicates a smaller relative spending disparity compared to Division I-FBS.</p>
+<p>Additionally, 26 Division III institutions spend more on women’s recruitment, while only one institution reports exactly equal recruitment spending. This contrasts with Division I-FBS, where none of the institutions analyzed fall at or below the equal-spending reference line.</p>
+<p>While gender disparities in recruitment spending are present in both divisions, the visualization suggests that Division III institutions with football generally exhibit greater relative spending parity than Division I-FBS institutions.</p>
+</section>
+<section id="recruitment-spending-by-the-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="recruitment-spending-by-the-numbers">Recruitment Spending by the Numbers</h3>
+<div class="cell">
+<div id="tbl-recruitment-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-recruitment-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Median recruitment spending ratios by NCAA division.
+</figcaption>
+<div aria-describedby="tbl-recruitment-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 31%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">NCAA Division</th>
+<th style="text-align: right;">Number of Institutions</th>
+<th style="text-align: right;">Median Spending Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Division I-FBS</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">3.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Division III with Football</td>
+<td style="text-align: right;">231</td>
+<td style="text-align: right;">1.69</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p>Although our analysis reveals differences in recruitment spending across NCAA divisions, several factors should be considered when interpreting these findings.</p>
+<p>First, our analysis focuses on Division I-FBS and Division III institutions with football programs. Therefore, our findings may not be representative of all institutions within either NCAA division.</p>
+<p>Additionally, four Division III institutions were excluded because valid recruitment spending ratios could not be calculated.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Our analysis demonstrates that gender disparities in recruitment spending are present across both NCAA divisions, but are more pronounced among Division I-FBS institutions.</p>
+<p>While every Division I-FBS institution analyzed spends more on men’s recruitment, Division III institutions with football exhibit greater variation in spending direction and generally smaller relative disparities.</p>
+<p>These findings complement our broader exploration of financial disparities in collegiate athletics by demonstrating that differences in financial investment between men’s and women’s athletic programs also vary across NCAA divisions.</p>
+<p>Understanding these differences provides a starting point for further conversations about financial resource allocation and gender equity in collegiate athletics.</p>
+
 
 
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-rawdata" class="csl-entry" role="listitem">
+Education, U. S. D. of (2025), <span>“Equity in athletics data analysis,”</span> Available at <a href="https://ope.ed.gov/athletics/#/datafile/list">https://ope.ed.gov/athletics/#/datafile/list</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

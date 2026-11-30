@@ -1,11 +1,186 @@
 ---
-title: "NCAA I vs NCAA III: Recruitment Ability"
+title: "NCAA Division I vs NCAA Division III"
+subtitle: "Exploring Gender Disparities in Athletic Recruitment Spending"
 author: "Wesley Maube, Daniel Yoo, Courtney Hall"
 ---
 
-This is *yet* another page that can be linked! You are not required to include more than just *index.qmd*, but you are welcome to make content on different pages, if desired. This may help with managing GitHub commits, as well. 
+```{r}
+#| label: setup
+#| include: false
 
-## A note {#sec-note} 
+# Loading packages for analysis and visualization
+library(tidyverse)
+library(knitr)
 
-Notice that you can also modify the YAML headings at the top of each page as I did in the [first subpage](another-page.qmd) or completely delete them, as I did here.
+# Loading the processed datasets created in Wrangle.qmd.
+load("data/wrangledData.Rdata")
+```
+
+## Does NCAA Division Influence Gender Disparities in Recruitment Spending?
+
+Recruitment is an important aspect of college athletics, as institutions invest financial resources in attracting prospective student-athletes. However, these investments are not necessarily distributed equally between men's and women's athletic programs.
+
+We investigated whether gender differences in recruitment spending vary across NCAA divisions. Specifically, we compare Division I-FBS institutions with Division III institutions that also have football programs.
+
+Our central question is: **Are gender disparities in recruitment spending more pronounced in Division I-FBS than in Division III institutions with football?**
+
+## Data and Methodology
+
+Using the 2025 Equity in Athletics dataset provided by the U.S. Department of Education [@rawdata], we examine institutional recruitment expenses for men's and women's athletic programs.
+
+Since recruitment budgets vary considerably across institutions, comparing dollar amounts alone may not adequately capture the relative differences in spending. To address this, we calculate a recruitment spending ratio for each institution by dividing men's recruitment expenses by women's recruitment expenses.
+
+**Recruitment Spending Ratio** = Men's Recruitment Expenses / Women's Recruitment Expenses
+
+- A ratio greater than 1 indicates higher spending on men's recruitment.
+- A ratio equal to 1 indicates equal recruitment spending.
+- A ratio less than 1 indicates higher spending on women's recruitment.
+
+For example, a ratio of 2 indicates that an institution spends twice as much on men's recruitment as it does on women's recruitment.
+
+To make our comparison more consistent, we focus on NCAA Division I-FBS and Division III institutions with football programs. Institutions with missing recruitment expenses or zero women's recruitment expenses were excluded to ensure that valid ratios could be calculated.
+
+After excluding four Division III institutions, our final dataset consists of 359 institutions: 128 Division I-FBS institutions and 231 Division III institutions with football.
+
+We use the median recruitment spending ratio to compare the two divisions because the median is less influenced by unusually high spending ratios.
+
+```{r}
+#| label: prepare-recruitment-data
+#| include: false
+
+# Combine Division I-FBS and Division III institutions with football.
+spending_data <- bind_rows(division1, division3)
+
+# Create readable division labels for the visualization.
+spending_data <- mutate(
+  spending_data,
+  division_label = ifelse(
+    ClassificationCode == 1,
+    "Division I-FBS",
+    "Division III with Football"
+  )
+)
+
+# Calculate the number of institutions and median recruitment
+# spending ratio for each division.
+summary_table <- summarise(
+  group_by(spending_data, division_label),
+  schools = n(),
+  median_spending_ratio = median(spending_ratio, na.rm = TRUE)
+)
+
+# Classify institutions according to their recruitment spending direction.
+spending_data <- mutate(
+  spending_data,
+  spending_direction = ifelse(
+    spending_ratio > 1,
+    "Higher spending on men",
+    ifelse(
+      spending_ratio < 1,
+      "Higher spending on women",
+      "Equal spending"
+    )
+  )
+)
+```
+
+## Comparing Recruitment Spending Across Divisions
+
+To explore how recruitment spending disparities vary across the two NCAA divisions, we visualize the spending ratio of each institution. This allows us to examine not only the typical spending ratio within each division but also the variation in spending patterns across individual institutions.
+
+```{r}
+#| label: fig-recruitment-spending
+#| echo: false
+#| fig-width: 10
+#| fig-height: 6
+
+
+# Each point represents an institution.
+# Blue indicates higher recruitment spending on men's programs.
+# Pink indicates higher recruitment spending on women's programs.
+# Green indicates equal recruitment spending.
+# The dashed line represents equal spending (ratio = 1).
+# Black diamonds represent the median ratio for each division.
+
+ggplot(spending_data,
+       aes(x = division_label,
+           y = spending_ratio,
+           color = spending_direction)) +
+  geom_hline(yintercept = 1, linetype = "dashed") +
+  geom_jitter(width = 0.15, height = 0, alpha = 0.5) +
+  geom_point(
+    data = summary_table,
+    aes(x = division_label, y = median_spending_ratio),
+    inherit.aes = FALSE,
+    shape = 18,
+    size = 4,
+    color = "black"
+  ) +
+  scale_color_manual(
+    values = c(
+      "Higher spending on men" = "steelblue",
+      "Equal spending" = "yellow",
+      "Higher spending on women" = "deeppink"
+    ),
+    breaks = c(
+      "Higher spending on men",
+      "Equal spending",
+      "Higher spending on women"
+    )
+  ) +
+  labs(
+    title = "Gender Disparities in NCAA Recruitment Spending",
+    x = "NCAA Division",
+    y = "Men's-to-Women's Recruitment Spending Ratio",
+    color = "Spending Direction"
+  ) +
+  theme_minimal()
+```
+
+### What does the visualization reveal?
+
+The visualization reveals a noticeable disparity in recruitment spending between men's and women's athletic programs across both NCAA divisions, although this disparity is more pronounced in Division I-FBS institutions.
+
+All 128 Division I-FBS institutions analyzed spend more on men's recruitment than on women's recruitment. The median spending ratio of 3.00 indicates that the typical institution spends approximately three dollars on men's recruitment for every dollar spent on women's recruitment. The relatively wide distribution of points also demonstrates considerable variation in the magnitude of this disparity across institutions.
+
+Division III institutions with football exhibit a different pattern. Although 204 of the 231 institutions spend more on men's recruitment, their spending ratios are generally lower and more concentrated near the equal-spending reference line. The median ratio of 1.69 indicates a smaller relative spending disparity compared to Division I-FBS.
+
+Additionally, 26 Division III institutions spend more on women's recruitment, while only one institution reports exactly equal recruitment spending. This contrasts with Division I-FBS, where none of the institutions analyzed fall at or below the equal-spending reference line.
+
+While gender disparities in recruitment spending are present in both divisions, the visualization suggests that Division III institutions with football generally exhibit greater relative spending parity than Division I-FBS institutions.
+
+### Recruitment Spending by the Numbers
+```{r}
+#| label: tbl-recruitment-summary
+#| echo: false
+#| tbl-cap: "Median recruitment spending ratios by NCAA division."
+
+# Display the number of institutions and median spending ratio.
+knitr::kable(
+  summary_table,
+  digits = 2,
+  col.names = c(
+    "NCAA Division",
+    "Number of Institutions",
+    "Median Spending Ratio"
+  )
+)
+```
+## Limitations
+
+Although our analysis reveals differences in recruitment spending across NCAA divisions, several factors should be considered when interpreting these findings.
+
+First, our analysis focuses on Division I-FBS and Division III institutions with football programs. Therefore, our findings may not be representative of all institutions within either NCAA division.
+
+Additionally, four Division III institutions were excluded because valid recruitment spending ratios could not be calculated.
+
+## Conclusion
+
+Our analysis demonstrates that gender disparities in recruitment spending are present across both NCAA divisions, but are more pronounced among Division I-FBS institutions.
+
+While every Division I-FBS institution analyzed spends more on men's recruitment, Division III institutions with football exhibit greater variation in spending direction and generally smaller relative disparities.
+
+These findings complement our broader exploration of financial disparities in collegiate athletics by demonstrating that differences in financial investment between men's and women's athletic programs also vary across NCAA divisions.
+
+Understanding these differences provides a starting point for further conversations about financial resource allocation and gender equity in collegiate athletics.
 
