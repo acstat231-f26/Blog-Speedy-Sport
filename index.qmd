@@ -3,8 +3,6 @@ title: "Speedy-Sport"
 subtitle: "Finding Disparities in Salary/Financial Aid Between Men and Women in Collegiate Sports"
 author: 
 - "Courtney Hall"
-- "Wesley Maube"
-- "Daniel Yoo"
 abstract: "Our group decided to explore gender disparities within collegiate sports. Specifically, we wanted to examine differences within financial aid offers and head-coach salaries between students and staff respectively. By utilizing box plots, maps, and scatterplots, we showcase disparities between divisions, states, and individual institutions."
 
 note: "This abstract, along with the first image or figure in your blog, will be used as a preview to your blog on the course's landing page for all the blogs."
@@ -35,12 +33,74 @@ library(maps)
 library(usmap)
 ```
 
+
+```{r}
+datasetc <- load("data/wrangledData.Rdata")
+#packages
+library(ggplot2)
+```
+::: {.panel-tabset}
+
+### Coach Salaries
+
+```{r}
+#| fig-cap: "The average head coach's salary varies between female and male coaches. Male coaches have a greater average slavery where female coaches average salary stumbles behind."
+
+ggplot(coach_box_plot, aes(x=Gender, y=Salary, fill=Gender)) + 
+    geom_boxplot(alpha=0.3) +
+  scale_x_discrete(labels = c("Men_Salary" = "Men", 
+                              "Women_Salary" = "Women")) +
+  labs(title = "Comparison of Coach Salary", y = "Salary (dollars)") +
+  scale_fill_manual(values = c("blue", "pink"),
+            labels = c("Men_Salary" = "Men",
+             "Women_Salary" = "Women")) +
+    theme_minimal()
+```
+
+### Student Aid
+
+```{r}
+#| fig-cap: "Student aid between women and men does not show a significant difference. This indicates the college and universities commitment for equal education and opportunities for its students."
+
+ggplot(aid_box_plot, aes(x=Gender, y=`Student Aid`, fill=Gender)) + 
+    geom_boxplot(alpha=0.3) +
+    scale_x_discrete(labels = c("Men_Aid" = "Men", 
+                              "Women_Aid" = "Women")) +
+  labs(title = "Comparison of Student Aid", y = "Student Aid (dollars)") +
+  scale_fill_manual(values = c("blue", "pink"),
+            labels = c("Men_Aid" = "Men",
+             "Women_Aid" = "Women")) +
+    theme_minimal()
+```
+
+### Recruitment Spending
+
+```{r}
+#| fig-cap: "There is a difference between the money spent for the recruitment process for men and women athletes. Male athletes are invested in significantly more than their female counterparts, before they are enrolled as students at a University."
+
+ggplot(recruitment_box_plot, aes(x=Gender, y=Recruitment, fill=Gender)) + 
+geom_boxplot(alpha=0.3) +
+    scale_x_discrete(labels = c("Men_Recruitment" = "Men", 
+                              "Women_Recruitment" = "Women")) +
+labs(title = "Comparison of Recruitment Spending", y = "Recruitment Spending (dollars)") +
+  scale_fill_manual(values = c("blue", "pink"),
+            labels = c("Men_Recruitment" = "Men",
+             "Women_Recruitment" = "Women")) +
+    theme_minimal()
+```
+
+:::
+
+### Broader Analysis of Gendered Investment in Higher Education
+
+Large strides in gender equality within the sports world have been made within the past decade. However, college athletics in the United States has been unable to make such changes. Our findings confirm disparities in athletics in particular. This difference in coaching salaries may be unsurprising due to these Division I universities that are profiting from men's sports, football in particular. By looking further into where funding is provided in athletics at these institutions it can be seen that coaches salaries are just the surface of gender disparities in collegiate athletics. Overall academic support, financial aid does not discriminate on the basis of sex. This disproves the theory that higher education institutions are fundamentally investing in their female students differently. Athletics seems to be the weak spot of higher education, with recruitment spending for male athletes passing the spending of female athletes.
+
+
 # Getting started
 
 This is an example of a Quarto website. All the [Quarto markdown features](https://quarto.org/docs/authoring/markdown-basics.html) we learned for formatting text, adding headings and subheadings, adding code and output, adding labels and captions and whatnot work as usual. 
 
 
-## Website project structure
 
 
 The website project folder/repo will contain the following files, at a minimum:
