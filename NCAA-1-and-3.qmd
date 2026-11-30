@@ -1,7 +1,7 @@
 ---
 title: "NCAA Division I vs NCAA Division III"
 subtitle: "Exploring Gender Disparities in Athletic Recruitment Spending"
-author: "Wesley Maube, Daniel Yoo, Courtney Hall"
+author: "Wesley Maube"
 ---
 
 ```{r}
@@ -89,7 +89,7 @@ spending_data <- mutate(
 To explore how recruitment spending disparities vary across the two NCAA divisions, we visualize the spending ratio of each institution. This allows us to examine not only the typical spending ratio within each division but also the variation in spending patterns across individual institutions.
 
 ```{r}
-#| label: fig-recruitment-spending
+#| label: recruitment-spending
 #| echo: false
 #| fig-width: 10
 #| fig-height: 6
@@ -151,9 +151,8 @@ While gender disparities in recruitment spending are present in both divisions, 
 
 ### Recruitment Spending by the Numbers
 ```{r}
-#| label: tbl-recruitment-summary
+#| label: recruitment-summary
 #| echo: false
-#| tbl-cap: "Median recruitment spending ratios by NCAA division."
 
 # Display the number of institutions and median spending ratio.
 knitr::kable(
