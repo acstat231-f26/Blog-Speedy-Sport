@@ -29,12 +29,14 @@ library(maps)
 library(usmap)
 ```
 
+## General Overview
 This page showcases the geospatial analysis, which uses a map of the entire US (including Alaska and Hawaii). This visualization was obtained using the "usmap" package because the regular "maps" package did not provide Alaska and Hawaii in its visualization. The coordinates of each institution was provided by @collegecoordinates and the overall data (financial aid and salaries of men and women) was obtained by the U.S. Department of Education (@rawdata). The implications of these visualizations can help us understand regional disparities across the United States, which builds off of the initial box plot visualization that gives us a more general idea of the disparities between men and women.
 
 ```{r}
 load("data/danielVisualization.Rdata")
 ```
 
+## Visualizations
 ::: {.panel-tabset}
 
 ### Tab 1
