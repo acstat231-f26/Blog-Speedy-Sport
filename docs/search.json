@@ -137,7 +137,7 @@
     "href": "Geospatial-Analysis.html",
     "title": "Geospatial Analysis",
     "section": "",
-    "text": "This page showcases the geospatial analysis, which uses a map of the entire US (including Alaska and Hawaii). This visualization was obtained using the “usmap” package because the regular “maps” package did not provide Alaska and Hawaii in its visualization. The coordinates of each institution was provided by gboeing (2016) and the overall data (financial aid and salaries of men and women) was obtained by the U.S. Department of Education (Education (2025)). The implications of these visualizations can help us understand regional disparities across the United States, which builds off of the initial box plot visualization that gives us a more general idea of the disparities between men and women.\n\nTab 1Tab 2\n\n\n\n\n\n\n\nFrom the visualization, we can see that institutions located in the SouthEast tend to have a higher disparity favored towards men. In other words, male students tend to recieve more financial aid than women at institutions in the SouthEast. On the contrary, institutions located in the West tend to have little-to-no disparities as indicated by the lighter colors compared to the darker ones in the East. From this information, it can be argued that most institutions do not have direct biases against a particular gender when it comes to distributing financial aid. We will see, in the next visualization, that this is not the case for head coach salaries.\n\n\n\n\n\n\n\n\n\n\n\nFrom the second visualization, we can see that, unlike financial aid, most institutions tend to pay male head coaches more than female head coaches which is indicated by the dark red colors all over the map with a few exceptions in the East. Inversely, we can also deduce that none of the institutions on the map pay a higher salary towards women indiciated by the absence of blue dots on the map. From this visualization and the apparent difference between the salaries of head coaches, we can firmly state that, even in the year 2026 where we try to advocate for gender equality, there are still huge pay gaps in America. This, I argue, should be an issue addressed or at least looked over to remove as many imbalances in the NCAA as possible.\n\n\n\n\n\n\n\n\n\n\n\nReferences\n\nEducation, U. S. D. of (2025), “Equity in athletics data analysis,” Available at https://ope.ed.gov/athletics/#/datafile/list.\n\n\ngboeing (2016), “Stadiums-geocoded,” Available at https://github.com/gboeing/data-visualization/blob/main/ncaa-football-stadiums/data/stadiums-geocoded.csv."
+    "text": "This page showcases the geospatial analysis, which uses a map of the entire US (including Alaska and Hawaii). This visualization was obtained using the “usmap” package because the regular “maps” package did not provide Alaska and Hawaii in its visualization. The coordinates of each institution was provided by gboeing (2016) and the overall data (financial aid and salaries of men and women) was obtained by the U.S. Department of Education (Education (2025)). The implications of these visualizations can help us understand regional disparities across the United States, which builds off of the initial box plot visualization that gives us a more general idea of the disparities between men and women."
   },
   {
     "objectID": "NCAA-1-and-3.html",
@@ -208,5 +208,33 @@
     "title": "NCAA Division I vs NCAA Division III",
     "section": "Conclusion",
     "text": "Conclusion\nOur analysis demonstrates that gender disparities in recruitment spending are present across both NCAA divisions, but are more pronounced among Division I-FBS institutions.\nWhile every Division I-FBS institution analyzed spends more on men’s recruitment, Division III institutions with football exhibit greater variation in spending direction and generally smaller relative disparities.\nThese findings complement our broader exploration of financial disparities in collegiate athletics by demonstrating that differences in financial investment between men’s and women’s athletic programs also vary across NCAA divisions.\nUnderstanding these differences provides a starting point for further conversations about financial resource allocation and gender equity in collegiate athletics."
+  },
+  {
+    "objectID": "Geospatial-Analysis.html#general-overview",
+    "href": "Geospatial-Analysis.html#general-overview",
+    "title": "Geospatial Analysis",
+    "section": "",
+    "text": "This page showcases the geospatial analysis, which uses a map of the entire US (including Alaska and Hawaii). This visualization was obtained using the “usmap” package because the regular “maps” package did not provide Alaska and Hawaii in its visualization. The coordinates of each institution was provided by gboeing (2016) and the overall data (financial aid and salaries of men and women) was obtained by the U.S. Department of Education (Education (2025)). The implications of these visualizations can help us understand regional disparities across the United States, which builds off of the initial box plot visualization that gives us a more general idea of the disparities between men and women."
+  },
+  {
+    "objectID": "Geospatial-Analysis.html#visualizations",
+    "href": "Geospatial-Analysis.html#visualizations",
+    "title": "Geospatial Analysis",
+    "section": "Visualizations",
+    "text": "Visualizations\n\nTab 1Tab 2\n\n\n\n\n\n\n\nFrom the visualization, we can see that institutions located in the SouthEast tend to have a higher disparity favored towards men. In other words, male students tend to recieve more financial aid than women at institutions in the SouthEast. On the contrary, institutions located in the West tend to have little-to-no disparities as indicated by the lighter colors compared to the darker ones in the East. From this information, it can be argued that most institutions do not have direct biases against a particular gender when it comes to distributing financial aid. We will see, in the next visualization, that this is not the case for head coach salaries.\n\n\n\n\n\n\n\n\n\n\n\nFrom the second visualization, we can see that, unlike financial aid, most institutions tend to pay male head coaches more than female head coaches which is indicated by the dark red colors all over the map with a few exceptions in the East. Inversely, we can also deduce that none of the institutions on the map pay a higher salary towards women indiciated by the absence of blue dots on the map. From this visualization and the apparent difference between the salaries of head coaches, we can firmly state that, even in the year 2026 where we try to advocate for gender equality, there are still huge pay gaps in America. This, I argue, should be an issue addressed or at least looked over to remove as many imbalances in the NCAA as possible."
+  },
+  {
+    "objectID": "Geospatial-Analysis.html#general-implications",
+    "href": "Geospatial-Analysis.html#general-implications",
+    "title": "Geospatial Analysis",
+    "section": "General Implications",
+    "text": "General Implications\nHello Testing Testing"
+  },
+  {
+    "objectID": "Geospatial-Analysis.html#general-implicationsconclusions",
+    "href": "Geospatial-Analysis.html#general-implicationsconclusions",
+    "title": "Geospatial Analysis",
+    "section": "General Implications/Conclusions",
+    "text": "General Implications/Conclusions\nIn the year 2026, it can be concluded that most Division I institutions across the nation distribute equal amounts of financial aid to both men and women with a few exceptions in the East. That being said, the NCAA should look into the salary differences between men and women head coaches. At the moment, there is a huge disparity between the two genders with most institutions giving 5x, if not more, more money to male coaches than their female counterparts. As society continues to strive to reach equality between race, gender, and age, it is important to address the pay disparity within the NCAA."
   }
 ]
