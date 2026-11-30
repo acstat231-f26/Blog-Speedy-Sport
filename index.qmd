@@ -34,13 +34,16 @@ library(usmap)
 ```
 
 ## Methodology
-the 2025 Equity in Athletics dataset provided by the U.S. Department of Education [@rawdata]
+This analysis utilizes data provided by the 2025 Equity in Athletics from the U.S. Department of Education [@rawdata]. Data extracted from this dataset was primarily from NCAA Division I-FBS schools. The salaries from Head coaches, differentiated by gender, was also selected. Student aid and recruitment spending on prospective students was extracted all while maintaining the data's original separation of male and female students.
 
 ```{r}
 datasetc <- load("data/wrangledData.Rdata")
 #packages
 library(ggplot2)
 ```
+
+### Visualization Evaluation
+
 ::: {.panel-tabset}
 
 ### Coach Salaries
@@ -58,7 +61,11 @@ ggplot(coach_box_plot, aes(x=Gender, y=Salary, fill=Gender)) +
              "Women_Salary" = "Women")) +
     theme_minimal()
 ```
+:::
 
+**Coach Salaries** : Male coaches show a significantly larger average salary then their female counterparts. Additionally the maximum salary shown in this visualization for make coaches reaches into the margin of several millions of dollars. Whereas the highest paid female coach falls below the median male coach salary.
+
+::: {.panel-tabset}
 ### Student Aid
 
 ```{r}
@@ -74,7 +81,11 @@ ggplot(aid_box_plot, aes(x=Gender, y=`Student Aid`, fill=Gender)) +
              "Women_Aid" = "Women")) +
     theme_minimal()
 ```
+:::
 
+**Student Aid** : The student aid given by these selected NCAA Division 1-FBS institutions are nit shown to have any significant difference. While there is a uniqueness to the visualization shown for men and women students, and their aid received, there is not as large of a margin as previously seen with the coaches salary.
+
+::: {.panel-tabset}
 ### Recruitment Spending
 
 ```{r}
@@ -90,10 +101,12 @@ labs(title = "Comparison of Recruitment Spending", y = "Recruitment Spending (do
              "Women_Recruitment" = "Women")) +
     theme_minimal()
 ```
-
 :::
 
-### Broader Analysis of Gendered Investment in Higher Education
+**Recruitment Spending** : The amount of money spent recruiting male athletes extends way beyond what is spent recruiting female athletes. The median recruitment spent on male athletes is just at par with what appears to be an outline from the female athletes. The investment into male athletes is a wide range but nonetheless is condensed above the price of recruiting female athletes.
+
+
+## Broader Analysis of Gendered Investment in Higher Education
 
 Large strides in gender equality within the sports world have been made within the past decade. However, college athletics in the United States has been unable to make such changes. Our findings confirm disparities in athletics in particular. This difference in coaching salaries may be unsurprising due to these Division I universities that are profiting from men's sports, football in particular. By looking further into where funding is provided in athletics at these institutions it can be seen that coaches salaries are just the surface of gender disparities in collegiate athletics. Overall academic support, financial aid does not discriminate on the basis of sex. This disproves the theory that higher education institutions are fundamentally investing in their female students differently. Athletics seems to be the weak spot of higher education, with recruitment spending for male athletes passing the spending of female athletes.
 
