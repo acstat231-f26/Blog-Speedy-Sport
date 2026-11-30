@@ -33,6 +33,8 @@ library(maps)
 library(usmap)
 ```
 
+## Methodology
+the 2025 Equity in Athletics dataset provided by the U.S. Department of Education [@rawdata]
 
 ```{r}
 datasetc <- load("data/wrangledData.Rdata")
