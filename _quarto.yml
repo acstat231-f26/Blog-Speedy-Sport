@@ -17,7 +17,7 @@ website:
         icon: globe-americas
       - href: NCAA-1-and-3.qmd
         text: "NCAA Division 1 Vs. 3"
-        icon: arrow-through-heart-fill
+        icon: clipboard-data
         
 format:
   html:
@@ -39,7 +39,7 @@ format:
     highlight-style: arrow
     # See https://quarto.org/docs/output-formats/html-themes.html
     theme: 
-      light: minty
+      light: sandstone
       dark: superhero
     fontsize: 13pt
     # If you want to customize beyond a built-in theme, you can add content to
