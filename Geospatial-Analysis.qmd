@@ -30,7 +30,14 @@ library(usmap)
 ```
 
 ## General Overview
-This page showcases the geospatial analysis, which uses a map of the entire US (including Alaska and Hawaii). This visualization was obtained using the "usmap" package because the regular "maps" package did not provide Alaska and Hawaii in its visualization. The coordinates of each institution was provided by @collegecoordinates and the overall data (financial aid and salaries of men and women) was obtained by the U.S. Department of Education (@rawdata). The implications of these visualizations can help us understand regional disparities across the United States, which builds off of the initial box plot visualization that gives us a more general idea of the disparities between men and women.
+This page showcases the geospatial analysis, which utilizes a map of the entire US (including Alaska and Hawaii) to showcase gender disparities. The implications of the following visualizations can help us understand regional/region-specific disparities across the United States and also help us recognize patterns/generalizations between certain regions.
+
+## Data and Methodology
+The data that was used, similar to the other visualizations on this website, was obtained through the U.S. Department of Education (@rawdata), which hosts a website that holds all of the data (per institution) that pertains to the NCAA. The map visualizations were obtained using the "usmap" package instead of the regular "maps" package because "maps" did not provide Alaska and Hawaii in its visualization. The coordinates of each institution were provided by a user on GitHub who goes by the name "gboeing" (@collegecoordinates). This user has a repository that is open to the public, allowing other users to use the provided datasets within said repository.
+
+There are a total of two maps: one that showcases the ratio for financial aid and the second that shows the ratio for yearly salary of head coaches. The ratios were created by dividing men's financial aid by women's financial aid and by dividing men's head coach salaries by women's head coach salaries (per institution). Therefore, if a ratio is greater than 1, this indicates that the institution is favoring men in either financial aid or head coach salary. On the contrary, if a ratio is less than 1, this indicates that the institution is favoring women in either financial aid or head coach salary.
+
+To visualize these ratios onto a map, the scale distinguishes ratios by color. For financial aid, the darker the dot (institution), the larger the amount of financial aid goes to men over women. For head coach salaries, the more red a dot appears to be, the higher the salary goes to men over women.
 
 ```{r}
 load("data/danielVisualization.Rdata")
@@ -95,6 +102,9 @@ include_graphics("https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcTdlbjlvaWkz
 
 
 :::
+
+## Limitations
+A major limitation of this model is that not all Division 1 (FBS) institutions are plotted on this map. Only 118 institutions out of the 128 total institutions within Division 1 (FBS) were able to make it onto the final visualization. The reason behind this is that the dataset used to find the coordinates of each institution provided the coordinates of every football stadium without listing the actual name of the institution. When joining the two datasets together, the only variable in common was the city of the institution. Because of this, a few institutions could not be represented on this map. Despite this, it can be argued that the implications drawn from these maps are still valuable to consider when thinking of Division 1 as a whole.
 
 ## General Implications/Conclusions
 In the year 2026, it can be concluded that most Division I institutions across the nation distribute equal amounts of financial aid to both men and women with a few exceptions in the East. That being said, the NCAA should look into the salary differences between men and women head coaches. At the moment, there is a huge disparity between the two genders with most institutions giving 5x, if not more, more money to male coaches than their female counterparts. As society continues to strive to reach equality between race, gender, and age, it is important to address the pay disparity within the NCAA.

@@ -137,7 +137,7 @@
     "href": "Geospatial-Analysis.html",
     "title": "Geospatial Analysis",
     "section": "",
-    "text": "This page showcases the geospatial analysis, which uses a map of the entire US (including Alaska and Hawaii). This visualization was obtained using the “usmap” package because the regular “maps” package did not provide Alaska and Hawaii in its visualization. The coordinates of each institution was provided by gboeing (2016) and the overall data (financial aid and salaries of men and women) was obtained by the U.S. Department of Education (Education (2025)). The implications of these visualizations can help us understand regional disparities across the United States, which builds off of the initial box plot visualization that gives us a more general idea of the disparities between men and women."
+    "text": "This page showcases the geospatial analysis, which utilizes a map of the entire US (including Alaska and Hawaii) to showcase gender disparities. The implications of the following visualizations can help us understand regional/region-specific disparities across the United States and also help us recognize patterns/generalizations between certain regions."
   },
   {
     "objectID": "NCAA-1-and-3.html",
@@ -214,7 +214,7 @@
     "href": "Geospatial-Analysis.html#general-overview",
     "title": "Geospatial Analysis",
     "section": "",
-    "text": "This page showcases the geospatial analysis, which uses a map of the entire US (including Alaska and Hawaii). This visualization was obtained using the “usmap” package because the regular “maps” package did not provide Alaska and Hawaii in its visualization. The coordinates of each institution was provided by gboeing (2016) and the overall data (financial aid and salaries of men and women) was obtained by the U.S. Department of Education (Education (2025)). The implications of these visualizations can help us understand regional disparities across the United States, which builds off of the initial box plot visualization that gives us a more general idea of the disparities between men and women."
+    "text": "This page showcases the geospatial analysis, which utilizes a map of the entire US (including Alaska and Hawaii) to showcase gender disparities. The implications of the following visualizations can help us understand regional/region-specific disparities across the United States and also help us recognize patterns/generalizations between certain regions."
   },
   {
     "objectID": "Geospatial-Analysis.html#visualizations",
@@ -250,5 +250,19 @@
     "title": "Speedy-Sport",
     "section": "Broader Analysis of Gendered Investment in Higher Education",
     "text": "Broader Analysis of Gendered Investment in Higher Education\nLarge strides in gender equality within the sports world have been made within the past decade. However, college athletics in the United States has been unable to make such changes. Our findings confirm disparities in athletics in particular. This difference in coaching salaries may be unsurprising due to these Division I universities that are profiting from men’s sports, football in particular. By looking further into where funding is provided in athletics at these institutions it can be seen that coaches salaries are just the surface of gender disparities in collegiate athletics. Overall academic support, financial aid does not discriminate on the basis of sex. This disproves the theory that higher education institutions are fundamentally investing in their female students differently. Athletics seems to be the weak spot of higher education, with recruitment spending for male athletes passing the spending of female athletes."
+  },
+  {
+    "objectID": "Geospatial-Analysis.html#data-and-methodology",
+    "href": "Geospatial-Analysis.html#data-and-methodology",
+    "title": "Geospatial Analysis",
+    "section": "Data and Methodology",
+    "text": "Data and Methodology\nThe data that was used, similar to the other visualizations on this website, was obtained through the U.S. Department of Education (Education (2025)), which hosts a website that holds all of the data (per institution) that pertains to the NCAA. The map visualizations were obtained using the “usmap” package instead of the regular “maps” package because “maps” did not provide Alaska and Hawaii in its visualization. The coordinates of each institution were provided by a user on GitHub who goes by the name “gboeing” (gboeing (2016)). This user has a repository that is open to the public, allowing other users to use the provided datasets within said repository.\nThere are a total of two maps: one that showcases the ratio for financial aid and the second that shows the ratio for yearly salary of head coaches. The ratios were created by dividing men’s financial aid by women’s financial aid and by dividing men’s head coach salaries by women’s head coach salaries (per institution). Therefore, if a ratio is greater than 1, this indicates that the institution is favoring men in either financial aid or head coach salary. On the contrary, if a ratio is less than 1, this indicates that the institution is favoring women in either financial aid or head coach salary.\nTo visualize these ratios onto a map, the scale distinguishes ratios by color. For financial aid, the darker the dot (institution), the larger the amount of financial aid goes to men over women. For head coach salaries, the more red a dot appears to be, the higher the salary goes to men over women."
+  },
+  {
+    "objectID": "Geospatial-Analysis.html#limitations",
+    "href": "Geospatial-Analysis.html#limitations",
+    "title": "Geospatial Analysis",
+    "section": "Limitations",
+    "text": "Limitations\nA major limitation of this model is that not all Division 1 (FBS) institutions are plotted on this map. The reason behind this is that the dataset used to find the coordinates of each institution provided the coordinates of every football stadium without listing the actual name of the institution. When joining the two datasets together, the only variable in common was the city of the institution. Because of this, a few institutions could not be represented on this map. Despite this, it can be argued that the implications drawn from these maps are still valuable to consider when thinking of Division 1 as a whole."
   }
 ]
