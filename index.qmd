@@ -1,6 +1,6 @@
 ---
-title: "Speedy-Sport"
-subtitle: "Finding Disparities in Salary/Financial Aid Between Men and Women in Collegiate Sports"
+title: "Gender Disparities in College Athletics"
+subtitle: "Differences in Coaching Salary, Student Aid, and Recruitment Spending Between Men and Women's Collegiate Sports"
 author: 
 - "Courtney Hall"
 abstract: "Our group decided to explore gender disparities within collegiate sports. Specifically, we wanted to examine differences within financial aid offers and head-coach salaries between students and staff respectively. By utilizing box plots, maps, and scatterplots, we showcase disparities between divisions, states, and individual institutions."
@@ -49,53 +49,46 @@ library(ggplot2)
 ### Coach Salaries
 
 ```{r}
-#| fig-cap: "The average head coach's salary varies between female and male coaches. Male coaches have a greater average slavery where female coaches average salary stumbles behind."
+#| fig-cap: "The average head coach's salary varies between female and male coaches. Male coaches have a greater average salary where female coaches average salary stumbles behind."
 
-ggplot(coach_box_plot, aes(x=Gender, y=Salary, fill=Gender)) + 
+ggplot(coach_box_plot, aes(x=Gender, y=Salary/1000000, fill=Gender)) + 
     geom_boxplot(alpha=0.3) +
   scale_x_discrete(labels = c("Men_Salary" = "Men", 
                               "Women_Salary" = "Women")) +
-  labs(title = "Comparison of Coach Salary", y = "Salary (dollars)") +
+  labs(title = "Comparison of Coach Salary", y = "Salary (millions of dollars)") +
   scale_fill_manual(values = c("blue", "pink"),
             labels = c("Men_Salary" = "Men",
              "Women_Salary" = "Women")) +
     theme_minimal()
 ```
-:::
 
-**Coach Salaries** : Male coaches show a significantly larger average salary then their female counterparts. Additionally the maximum salary shown in this visualization for make coaches reaches into the margin of several millions of dollars. Whereas the highest paid female coach falls below the median male coach salary.
-
-::: {.panel-tabset}
 ### Student Aid
 
 ```{r}
 #| fig-cap: "Student aid between women and men does not show a significant difference. This indicates the college and universities commitment for equal education and opportunities for its students."
 
-ggplot(aid_box_plot, aes(x=Gender, y=`Student Aid`, fill=Gender)) + 
+ggplot(aid_box_plot, aes(x=Gender, y=`Student Aid`/1000000, fill=Gender)) + 
     geom_boxplot(alpha=0.3) +
     scale_x_discrete(labels = c("Men_Aid" = "Men", 
                               "Women_Aid" = "Women")) +
-  labs(title = "Comparison of Student Aid", y = "Student Aid (dollars)") +
+  labs(title = "Comparison of Student Aid", y = "Student Aid (millions of dollars)") +
   scale_fill_manual(values = c("blue", "pink"),
             labels = c("Men_Aid" = "Men",
              "Women_Aid" = "Women")) +
     theme_minimal()
 ```
-:::
 
-**Student Aid** : The student aid given by these selected NCAA Division 1-FBS institutions are nit shown to have any significant difference. While there is a uniqueness to the visualization shown for men and women students, and their aid received, there is not as large of a margin as previously seen with the coaches salary.
 
-::: {.panel-tabset}
 ### Recruitment Spending
 
 ```{r}
 #| fig-cap: "There is a difference between the money spent for the recruitment process for men and women athletes. Male athletes are invested in significantly more than their female counterparts, before they are enrolled as students at a University."
 
-ggplot(recruitment_box_plot, aes(x=Gender, y=Recruitment, fill=Gender)) + 
+ggplot(recruitment_box_plot, aes(x=Gender, y=Recruitment/1000000, fill=Gender)) + 
 geom_boxplot(alpha=0.3) +
     scale_x_discrete(labels = c("Men_Recruitment" = "Men", 
                               "Women_Recruitment" = "Women")) +
-labs(title = "Comparison of Recruitment Spending", y = "Recruitment Spending (dollars)") +
+labs(title = "Comparison of Recruitment Spending", y = "Recruitment Spending (millions of dollars)") +
   scale_fill_manual(values = c("blue", "pink"),
             labels = c("Men_Recruitment" = "Men",
              "Women_Recruitment" = "Women")) +
@@ -103,7 +96,11 @@ labs(title = "Comparison of Recruitment Spending", y = "Recruitment Spending (do
 ```
 :::
 
-**Recruitment Spending** : The amount of money spent recruiting male athletes extends way beyond what is spent recruiting female athletes. The median recruitment spent on male athletes is just at par with what appears to be an outline from the female athletes. The investment into male athletes is a wide range but nonetheless is condensed above the price of recruiting female athletes.
+**Coach Salaries** : Male coaches show a significantly larger average salary then their female counterparts. Additionally the maximum salary shown in this visualization for make coaches reaches into the margin of several millions of dollars. Whereas the highest paid female coach falls below the median male coach salary.
+
+**Student Aid** : The student aid given by these selected NCAA Division 1-FBS institutions are not shown to have any significant difference. While there is a uniqueness to the visualization shown for men and women students, and their aid received, there is not as large of a margin as previously seen with the coaches salary.
+
+**Recruitment Spending** : The amount of money spent recruiting male athletes extends way beyond what is spent recruiting female athletes. The median recruitment spent on male athletes is just at par with what appears to be an outlier from the female athletes. The investment into male athletes is a wide range but nonetheless is condensed above the price of recruiting female athletes.
 
 
 ## Broader Analysis of Gendered Investment in Higher Education
