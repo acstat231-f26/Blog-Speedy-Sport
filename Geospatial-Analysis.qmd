@@ -27,6 +27,7 @@ library(dplyr)
 library(tidyr)
 library(maps)
 library(usmap)
+library(plotly)
 ```
 
 ## General Overview
@@ -51,10 +52,18 @@ load("data/danielVisualization.Rdata")
 
 ```{r}
 #| fig-cap: "From the visualization, we can see that institutions located in the SouthEast tend to have a higher disparity favored towards men. In other words, male students tend to recieve more financial aid than women at institutions in the SouthEast. On the contrary, institutions located in the West tend to have little-to-no disparities as indicated by the lighter colors compared to the darker ones in the East. From this information, it can be argued that most institutions do not have direct biases against a particular gender when it comes to distributing financial aid. We will see, in the next visualization, that this is not the case for head coach salaries."
+
+
+# Create what will be included in the text when a user hovers over a specific institute
+aid_transformed$hover_label <- paste0(
+  "<b>", aid_transformed$institution_name, "</b><br>",
+  "Male-To-Female-Ratio: ", aid_transformed$male_female_aid_ratio
+)
+
 # From geospatial lab (but using usmaps instead)
-plot_usmap(fill = "lightgrey", color = "white") +
+p <- plot_usmap(fill = "lightgrey", color = "white") +
   geom_sf(data = aid_transformed,
-          aes(color = male_female_aid_ratio),
+          aes(color = male_female_aid_ratio, text = hover_label),
               size = 3) +
   scale_color_viridis_c(option = "mako", direction = -1,
                      labels = scales::label_number()) +
@@ -62,6 +71,8 @@ plot_usmap(fill = "lightgrey", color = "white") +
   labs(color = "",
        title = "Ratio of Male vs. Female Aid for D1 Institutions"
   )
+
+ggplotly(p, tooltip = "text")
 ```
 ```{r}
 #| fig-align: center
