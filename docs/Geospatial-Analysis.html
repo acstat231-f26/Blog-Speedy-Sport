@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Daniel Yoo">
-<meta name="dcterms.date" content="2026-11-30">
+<meta name="dcterms.date" content="2026-12-01">
 
 <title>Geospatial Analysis – Blog Speedy Sport</title>
 <style>
@@ -66,9 +66,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f299740da04cafd9bbed937f54ebc47.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8ee5053aeeae364506ec55f3a04e01df.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-8f299740da04cafd9bbed937f54ebc47.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d3bd23f9e3466619c3efc08faecc89d5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bfb8caade10861aec8bfe5c4cd71488a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d3bd23f9e3466619c3efc08faecc89d5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -291,7 +291,7 @@ div.csl-indent {
 <span class="menu-text">Geospatial Analysis</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./NCAA-1-and-3.html"> <i class="bi bi-arrow-through-heart-fill" role="img">
+    <a class="nav-link" href="./NCAA-1-and-3.html"> <i class="bi bi-clipboard-data" role="img">
 </i> 
 <span class="menu-text">NCAA Division 1 Vs. 3</span></a>
   </li>  
@@ -344,7 +344,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 30, 2026</p>
+      <p class="date">December 1, 2026</p>
     </div>
   </div>
   
@@ -358,13 +358,13 @@ div.csl-indent {
 
 <section id="general-overview" class="level2">
 <h2 class="anchored" data-anchor-id="general-overview">General Overview</h2>
-<p>This page showcases the geospatial analysis, which utilizes a map of the entire US (including Alaska and Hawaii) to showcase gender disparities. The implications of the following visualizations can help us understand regional/region-specific disparities across the United States and also help us recognize patterns/generalizations between certain regions.</p>
+<p>This page showcases the geospatial analysis, which utilizes a map of the entire US (including Alaska and Hawaii) to showcase gender disparities in financial aid and head coach salaries. The implications of the following visualizations can help us understand regional/region-specific disparities across the United States and also help us recognize patterns/generalizations between certain regions and institutions.</p>
 </section>
 <section id="data-and-methodology" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-methodology">Data and Methodology</h2>
-<p>The data that was used, similar to the other visualizations on this website, was obtained through the U.S. Department of Education (<span class="citation" data-cites="rawdata">Education (<a href="#ref-rawdata" role="doc-biblioref">2025</a>)</span>), which hosts a website that holds all of the data (per institution) that pertains to the NCAA. The map visualizations were obtained using the “usmap” package instead of the regular “maps” package because “maps” did not provide Alaska and Hawaii in its visualization. The coordinates of each institution were provided by a user on GitHub who goes by the name “gboeing” (<span class="citation" data-cites="collegecoordinates"><span class="nocase">gboeing</span> (<a href="#ref-collegecoordinates" role="doc-biblioref">2016</a>)</span>). This user has a repository that is open to the public, allowing other users to use the provided datasets within said repository.</p>
-<p>There are a total of two maps: one that showcases the ratio for financial aid and the second that shows the ratio for yearly salary of head coaches. The ratios were created by dividing men’s financial aid by women’s financial aid and by dividing men’s head coach salaries by women’s head coach salaries (per institution). Therefore, if a ratio is greater than 1, this indicates that the institution is favoring men in either financial aid or head coach salary. On the contrary, if a ratio is less than 1, this indicates that the institution is favoring women in either financial aid or head coach salary.</p>
-<p>To visualize these ratios onto a map, the scale distinguishes ratios by color. For financial aid, the darker the dot (institution), the larger the amount of financial aid goes to men over women. For head coach salaries, the more red a dot appears to be, the higher the salary goes to men over women.</p>
+<p>The data that was used, similar to the other visualizations on this website, was obtained through the U.S. Department of Education (<span class="citation" data-cites="rawdata">Education (<a href="#ref-rawdata" role="doc-biblioref">2025</a>)</span>), which hosts a website that holds all of the data (per institution) that pertains to the NCAA. The map visualizations were obtained using the “usmap” package instead of the regular “maps” package since “maps” did not provide Alaska and Hawaii in its visualization. The coordinates of each institution were provided by a user on GitHub who goes by the name “gboeing” (<span class="citation" data-cites="collegecoordinates"><span class="nocase">gboeing</span> (<a href="#ref-collegecoordinates" role="doc-biblioref">2016</a>)</span>). This user has a repository that is open to the public, allowing other users to utilize the provided datasets within said repository.</p>
+<p>There are a total of two maps: one that showcases the ratio for financial aid and the second that shows the ratio for yearly salary of head coaches (between men and women per institution). The ratios were created by dividing men’s financial aid by women’s financial aid and by dividing men’s head coach salaries by women’s head coach salaries. Therefore, if a ratio is greater than 1, it indicates that the institution is favoring men in either financial aid or head coach salary. On the contrary, if a ratio is less than 1, this indicates that the institution is favoring women in either financial aid or head coach salary.</p>
+<p>To visualize the ratio of each institution onto a map, the scale distinguishes them by color. For financial aid, the darker the dot, the larger the amount of financial aid goes to men over women. For head coach salaries, the more red a dot appears to be, the higher the salary goes to men over women.</p>
 </section>
 <section id="visualizations" class="level2">
 <h2 class="anchored" data-anchor-id="visualizations">Visualizations</h2>
@@ -418,11 +418,11 @@ div.csl-indent {
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
-<p>A major limitation of this model is that not all Division 1 (FBS) institutions are plotted on this map. The reason behind this is that the dataset used to find the coordinates of each institution provided the coordinates of every football stadium without listing the actual name of the institution. When joining the two datasets together, the only variable in common was the city of the institution. Because of this, a few institutions could not be represented on this map. Despite this, it can be argued that the implications drawn from these maps are still valuable to consider when thinking of Division 1 as a whole.</p>
+<p>A major limitation of this model is that not all Division 1 (FBS) institutions are plotted on this map. Only 118 institutions out of the 128 total institutions within Division 1 (FBS) were able to make it onto the final visualization. The reason behind this is that the dataset used to find the coordinates of each institution provided the coordinates of every football stadium without listing the actual name of the institution. When joining the two datasets together (coordinates with the ratio), the only variable in common was the city of the institutions. Because of this, a few institutions could not be represented on this map. Despite this, it can be argued that the implications drawn from these maps are still valuable to consider when thinking of Division 1 (FBS) as a whole.</p>
 </section>
 <section id="general-implicationsconclusions" class="level2">
 <h2 class="anchored" data-anchor-id="general-implicationsconclusions">General Implications/Conclusions</h2>
-<p>In the year 2026, it can be concluded that most Division I institutions across the nation distribute equal amounts of financial aid to both men and women with a few exceptions in the East. That being said, the NCAA should look into the salary differences between men and women head coaches. At the moment, there is a huge disparity between the two genders with most institutions giving 5x, if not more, more money to male coaches than their female counterparts. As society continues to strive to reach equality between race, gender, and age, it is important to address the pay disparity within the NCAA.</p>
+<p>It can be concluded that, in the year 2026, most Division I institutions across the nation distribute equal amounts of financial aid to both men and women with a few exceptions in the East. That being said, the NCAA should look into the salary differences between men and women head coaches. At the moment, there is a huge disparity between the two genders with most institutions giving 5x, if not more, the salary to male coaches than their female counterparts. As society continues to reach equality between race, gender, and age, it is important to address these disparities within the NCAA.</p>
 
 
 

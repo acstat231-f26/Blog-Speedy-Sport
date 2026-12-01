@@ -137,7 +137,7 @@
     "href": "Geospatial-Analysis.html",
     "title": "Geospatial Analysis",
     "section": "",
-    "text": "This page showcases the geospatial analysis, which utilizes a map of the entire US (including Alaska and Hawaii) to showcase gender disparities. The implications of the following visualizations can help us understand regional/region-specific disparities across the United States and also help us recognize patterns/generalizations between certain regions."
+    "text": "This page showcases the geospatial analysis, which utilizes a map of the entire US (including Alaska and Hawaii) to showcase gender disparities in financial aid and head coach salaries. The implications of the following visualizations can help us understand regional/region-specific disparities across the United States and also help us recognize patterns/generalizations between certain regions and institutions."
   },
   {
     "objectID": "NCAA-1-and-3.html",
@@ -214,7 +214,7 @@
     "href": "Geospatial-Analysis.html#general-overview",
     "title": "Geospatial Analysis",
     "section": "",
-    "text": "This page showcases the geospatial analysis, which utilizes a map of the entire US (including Alaska and Hawaii) to showcase gender disparities. The implications of the following visualizations can help us understand regional/region-specific disparities across the United States and also help us recognize patterns/generalizations between certain regions."
+    "text": "This page showcases the geospatial analysis, which utilizes a map of the entire US (including Alaska and Hawaii) to showcase gender disparities in financial aid and head coach salaries. The implications of the following visualizations can help us understand regional/region-specific disparities across the United States and also help us recognize patterns/generalizations between certain regions and institutions."
   },
   {
     "objectID": "Geospatial-Analysis.html#visualizations",
@@ -235,7 +235,7 @@
     "href": "Geospatial-Analysis.html#general-implicationsconclusions",
     "title": "Geospatial Analysis",
     "section": "General Implications/Conclusions",
-    "text": "General Implications/Conclusions\nIn the year 2026, it can be concluded that most Division I institutions across the nation distribute equal amounts of financial aid to both men and women with a few exceptions in the East. That being said, the NCAA should look into the salary differences between men and women head coaches. At the moment, there is a huge disparity between the two genders with most institutions giving 5x, if not more, more money to male coaches than their female counterparts. As society continues to strive to reach equality between race, gender, and age, it is important to address the pay disparity within the NCAA."
+    "text": "General Implications/Conclusions\nIt can be concluded that, in the year 2026, most Division I institutions across the nation distribute equal amounts of financial aid to both men and women with a few exceptions in the East. That being said, the NCAA should look into the salary differences between men and women head coaches. At the moment, there is a huge disparity between the two genders with most institutions giving 5x, if not more, the salary to male coaches than their female counterparts. As society continues to reach equality between race, gender, and age, it is important to address these disparities within the NCAA."
   },
   {
     "objectID": "index.html#methodology",
@@ -256,13 +256,13 @@
     "href": "Geospatial-Analysis.html#data-and-methodology",
     "title": "Geospatial Analysis",
     "section": "Data and Methodology",
-    "text": "Data and Methodology\nThe data that was used, similar to the other visualizations on this website, was obtained through the U.S. Department of Education (Education (2025)), which hosts a website that holds all of the data (per institution) that pertains to the NCAA. The map visualizations were obtained using the “usmap” package instead of the regular “maps” package because “maps” did not provide Alaska and Hawaii in its visualization. The coordinates of each institution were provided by a user on GitHub who goes by the name “gboeing” (gboeing (2016)). This user has a repository that is open to the public, allowing other users to use the provided datasets within said repository.\nThere are a total of two maps: one that showcases the ratio for financial aid and the second that shows the ratio for yearly salary of head coaches. The ratios were created by dividing men’s financial aid by women’s financial aid and by dividing men’s head coach salaries by women’s head coach salaries (per institution). Therefore, if a ratio is greater than 1, this indicates that the institution is favoring men in either financial aid or head coach salary. On the contrary, if a ratio is less than 1, this indicates that the institution is favoring women in either financial aid or head coach salary.\nTo visualize these ratios onto a map, the scale distinguishes ratios by color. For financial aid, the darker the dot (institution), the larger the amount of financial aid goes to men over women. For head coach salaries, the more red a dot appears to be, the higher the salary goes to men over women."
+    "text": "Data and Methodology\nThe data that was used, similar to the other visualizations on this website, was obtained through the U.S. Department of Education (Education (2025)), which hosts a website that holds all of the data (per institution) that pertains to the NCAA. The map visualizations were obtained using the “usmap” package instead of the regular “maps” package since “maps” did not provide Alaska and Hawaii in its visualization. The coordinates of each institution were provided by a user on GitHub who goes by the name “gboeing” (gboeing (2016)). This user has a repository that is open to the public, allowing other users to utilize the provided datasets within said repository.\nThere are a total of two maps: one that showcases the ratio for financial aid and the second that shows the ratio for yearly salary of head coaches (between men and women per institution). The ratios were created by dividing men’s financial aid by women’s financial aid and by dividing men’s head coach salaries by women’s head coach salaries. Therefore, if a ratio is greater than 1, it indicates that the institution is favoring men in either financial aid or head coach salary. On the contrary, if a ratio is less than 1, this indicates that the institution is favoring women in either financial aid or head coach salary.\nTo visualize the ratio of each institution onto a map, the scale distinguishes them by color. For financial aid, the darker the dot, the larger the amount of financial aid goes to men over women. For head coach salaries, the more red a dot appears to be, the higher the salary goes to men over women."
   },
   {
     "objectID": "Geospatial-Analysis.html#limitations",
     "href": "Geospatial-Analysis.html#limitations",
     "title": "Geospatial Analysis",
     "section": "Limitations",
-    "text": "Limitations\nA major limitation of this model is that not all Division 1 (FBS) institutions are plotted on this map. The reason behind this is that the dataset used to find the coordinates of each institution provided the coordinates of every football stadium without listing the actual name of the institution. When joining the two datasets together, the only variable in common was the city of the institution. Because of this, a few institutions could not be represented on this map. Despite this, it can be argued that the implications drawn from these maps are still valuable to consider when thinking of Division 1 as a whole."
+    "text": "Limitations\nA major limitation of this model is that not all Division 1 (FBS) institutions are plotted on this map. Only 118 institutions out of the 128 total institutions within Division 1 (FBS) were able to make it onto the final visualization. The reason behind this is that the dataset used to find the coordinates of each institution provided the coordinates of every football stadium without listing the actual name of the institution. When joining the two datasets together (coordinates with the ratio), the only variable in common was the city of the institutions. Because of this, a few institutions could not be represented on this map. Despite this, it can be argued that the implications drawn from these maps are still valuable to consider when thinking of Division 1 (FBS) as a whole."
   }
 ]
