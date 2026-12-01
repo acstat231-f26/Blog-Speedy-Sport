@@ -39,7 +39,7 @@ format:
     highlight-style: arrow
     # See https://quarto.org/docs/output-formats/html-themes.html
     theme: 
-      light: sandstone
+      light: yeti
       dark: superhero
     fontsize: 13pt
     # If you want to customize beyond a built-in theme, you can add content to
