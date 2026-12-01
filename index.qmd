@@ -33,6 +33,9 @@ library(maps)
 library(usmap)
 ```
 
+## Introduction
+The National Collegiate Athletics Association (NCAA) is the largest collegiate sports organization in America. As of 2025, there are currently 19,928 teams and 554,298 students participating in the NCAA across all three divisions (@NCAA). Our group wanted to dig deeper into the institutions of the highest level within the NCAA. These schools belong to Division 1-FBS, which stands for Football Bowl Subdivision. Within the 138 institutions that belong to Division 1-FBS, we wanted to find if there were any disparities motivated by gender. Mainly, we wanted to explore any gender-based differences in salaries of head coaches, financial aid given to students, and recruitment expenses used on teams. The first page, which is also the home page, utilizes box plots while the second and third pages of this website utilizes geospatial analysis and scatterplots respectively. 
+
 ## Methodology
 This analysis utilizes data provided by the 2025 Equity in Athletics from the U.S. Department of Education [@rawdata]. Data extracted from this dataset was primarily from NCAA Division I-FBS schools. The salaries from head coaches, differentiated by the gender of their athletes they were coaching, was also selected. Student aid and recruitment spending on  student athletes was extracted all while maintaining the data's original separation of male and female students.
 
