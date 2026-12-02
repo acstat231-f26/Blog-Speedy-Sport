@@ -36,7 +36,7 @@ This page showcases the geospatial analysis, which utilizes a map of the entire 
 ## Data and Methodology
 The data that was used, similar to the other visualizations on this website, was obtained through the U.S. Department of @rawdata, which hosts a website that holds all of the data (per institution) that pertains to the NCAA. The map visualizations were obtained using the "usmap" package instead of the regular "maps" package since "maps" did not provide Alaska and Hawaii in its visualization. The coordinates of each institution were provided by a user on GitHub who goes by the name @collegecoordinates. This user has a repository that is open to the public, allowing other users to utilize the provided datasets within said repository.
 
-There are a total of two maps: one that showcases the ratio for financial aid and the second that shows the ratio for yearly salary of head coaches (between men and women per institution). The ratios were created by dividing men's financial aid by women's financial aid and by dividing men's head coach salaries by women's head coach salaries. Therefore, if a ratio is greater than 1, it indicates that the institution is favoring men in either financial aid or head coach salary. On the contrary, if a ratio is less than 1, this indicates that the institution is favoring women in either financial aid or head coach salary.
+There are a total of two maps: one that showcases the ratio for financial aid (between male and female students) and the second that shows the ratio for yearly salary of head coaches (between male and female teams, not the gender of the coaches themselves). The ratios were created by dividing men's financial aid by women's financial aid and by dividing men's teams head coach salaries by women's teams head coach salaries. Therefore, if a ratio is greater than 1, it indicates that the institution is favoring men in either financial aid or head coach salary. On the contrary, if a ratio is less than 1, this indicates that the institution is favoring women in either financial aid or head coach salary.
 
 To visualize the ratio of each institution onto a map, the scale distinguishes them by color. For financial aid, the darker the dot, the larger the amount of financial aid goes to men over women. For head coach salaries, the more red a dot appears to be, the higher the salary goes to men over women.
 
@@ -51,7 +51,7 @@ load("data/danielVisualization.Rdata")
 
 
 ```{r}
-#| fig-cap: "From the visualization, we can see that institutions located in the SouthEast tend to have a higher disparity favored towards men. In other words, male students tend to recieve more financial aid than women at institutions in the SouthEast. On the contrary, institutions located in the West tend to have little-to-no disparities as indicated by the lighter colors compared to the darker ones in the East. From this information, it can be argued that most institutions do not have direct biases against a particular gender when it comes to distributing financial aid. We will see, in the next visualization, that this is not the case for head coach salaries."
+#| fig-cap: "From the visualization, we can see that institutions located in the SouthEast tend to have a higher disparity favored towards men. In other words, male students tend to recieve more financial aid than women at institutions in the SouthEast. To name a few: Western Kentucky University, Troy University, and University of Southern Mississippi appear to have the highest disparity in favor of men (around 2.6x-2.8x more aid towards men). On the contrary, institutions located in the West tend to have little-to-no disparities as indicated by the lighter colors compared to the darker ones in the East. To name a few: Stanford, California State University-Fresno, and University of Southern California appear to have a ratio close to 1 (equal). From this information, it can be argued that most institutions do not have direct biases against a particular gender when it comes to distributing financial aid. We will see, in the next visualization, that this is not the case for head coach salaries between the mens teams and the womens teams."
 
 
 # Create what will be included in the text when a user hovers over a specific institute
@@ -62,9 +62,9 @@ aid_transformed$hover_label <- paste0(
 
 # From geospatial lab (but using usmaps instead)
 p <- plot_usmap(fill = "lightgrey", color = "white") +
-  geom_sf(data = aid_transformed,
+  suppressWarnings(geom_sf(data = aid_transformed,
           aes(color = male_female_aid_ratio, text = hover_label),
-              size = 3) +
+              size = 3)) +
   scale_color_viridis_c(option = "mako", direction = -1,
                      labels = scales::label_number()) +
   theme_void() +
@@ -90,19 +90,27 @@ include_graphics("https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3l4dTIzcDh3
 #| fig-align: center
 #| out-width: 100%
 
+# Create what will be included in the text when a user hovers over a specific institute
+HDCOACH_transformed$hover_label <- paste0(
+  "<b>", HDCOACH_transformed$institution_name, "</b><br>",
+  "Male-To-Female-Ratio: ", HDCOACH_transformed$male_female_salary_ratio
+)
+
 # From geospatial lab (but using usmaps instead)
-plot_usmap(fill = "lightgrey", color = "white") +
-  geom_sf(data = HDCOACH_transformed,
-          aes(color = male_female_salary_ratio),
-              size = 3) +
+q <- plot_usmap(fill = "lightgrey", color = "white") +
+  suppressWarnings(geom_sf(data = HDCOACH_transformed,
+          aes(color = male_female_salary_ratio, text = hover_label),
+              size = 3)) +
   scale_color_distiller(palette = "Spectral",
                         limits = c(0, 5), # Forces scale to start at 1
                         oob = scales::squish, # Groups points that are out of bounds to the nearest scaled number (i.e. 15x is not on the scale so it groups it to 5x).
                      labels = scales::label_number()) +
   theme_void() +
   labs(color = "",
-       title = "Ratio of Male vs. Female Head Coach Salaries for D1 Institutions"
+       title = "Ratio of Mens Teams vs. Womens Teams Head Coach Salaries for D1 Institutions"
   )
+
+ggplotly(q, tooltip = "text")
 ```
 
 ```{r}
