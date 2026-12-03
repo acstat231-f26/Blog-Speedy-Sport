@@ -1,5 +1,6 @@
 ---
 title: "Daniel"
+note: "This is used to create our visualizations from our wrangled dataset"
 format: html
 editor_options: 
   chunk_output_type: console
