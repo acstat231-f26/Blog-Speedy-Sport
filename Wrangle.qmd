@@ -75,6 +75,7 @@ aid_geospatial <- df |>
 ```
 
 # Geospatial Wrangling for Comparing Head Coach Salaries
+# Also done by Daniel
 # Use similar process from aid_geospatial to create new dataset
 ```{r}
 #| label: Geospatial Head Coaching Ratios
