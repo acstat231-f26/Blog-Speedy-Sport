@@ -47,7 +47,7 @@ load("data/danielVisualization.Rdata")
 ## Visualizations
 ::: {.panel-tabset}
 
-### Tab 1
+### Student Finacial Aid
 
 
 ```{r}
@@ -82,7 +82,7 @@ include_graphics("https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3l4dTIzcDh3
 
 
 
-### Tab 2
+### Coaches Salary
 
 
 ```{r}
